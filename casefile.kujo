@@ -955,7 +955,7 @@ func parse_git_changed_files(status_text) {
 	return files
 }
 
-func collect_git_context(git_cfg) {
+func collect_git_context(git_cfg, include_capture_details) {
 	ctx := {
 		"is_git_repo": false,
 		"root": null,
@@ -974,14 +974,18 @@ func collect_git_context(git_cfg) {
 
 	ctx["is_git_repo"] = true
 
-	root_result := safe_spawn(["git", "rev-parse", "--show-toplevel"])
-	if proc_success(root_result) && proc_exitcode(root_result) == 0 {
-		ctx["root"] = trim(proc_stdout(root_result))
-	}
-
 	branch_result := safe_spawn(["git", "rev-parse", "--abbrev-ref", "HEAD"])
 	if proc_success(branch_result) && proc_exitcode(branch_result) == 0 {
 		ctx["branch"] = trim(proc_stdout(branch_result))
+	}
+
+	if !include_capture_details {
+		return ctx
+	}
+
+	root_result := safe_spawn(["git", "rev-parse", "--show-toplevel"])
+	if proc_success(root_result) && proc_exitcode(root_result) == 0 {
+		ctx["root"] = trim(proc_stdout(root_result))
 	}
 
 	head_result := safe_spawn(["git", "rev-parse", "HEAD"])
@@ -1757,7 +1761,7 @@ func capture_command_handler(subargs) {
 	}
 
 	git_cfg := cfg["git"]
-	git_ctx := collect_git_context(git_cfg)
+	git_ctx := collect_git_context(git_cfg, true)
 	patterns := get_redaction_patterns(cfg)
 	redact_enabled := is_truthy(cfg["redact"]) && !options["no_redact"]
 	git_ctx = redact_metadata(git_ctx, redact_enabled, patterns)
@@ -1881,7 +1885,7 @@ func doctor_command_handler() {
 	}
 
 	repo_root := get_repo_root()
-	git_ctx := collect_git_context(cfg["git"])
+	git_ctx := collect_git_context(cfg["git"], false)
 	env_data := detect_environment(repo_root, cfg["environment"])
 	output_check := resolve_output_dir(repo_root, safe_to_string(cfg["output_dir"]))
 	writable := false
