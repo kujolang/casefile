@@ -6,6 +6,7 @@ from pathlib import Path
 import shutil
 import shlex
 import subprocess
+import sys
 import tempfile
 import unittest
 
@@ -205,9 +206,32 @@ class Hardening(unittest.TestCase):
 
     def test_collision_is_exclusive(self):
         self.fixed_date()
+        barrier = self.root / 'capture-barrier'
+        barrier.mkdir()
+        mkdir = self.bin / 'mkdir'
+        real_mkdir = shutil.which('mkdir')
+        helper = self.root / 'capture_barrier.py'
+        helper.write_text(f"""import os
+from pathlib import Path
+import sys
+import time
+
+if sys.argv[1] == '-m':
+    barrier = Path({str(barrier)!r})
+    (barrier / str(os.getpid())).touch()
+    deadline = time.monotonic() + 10
+    while len(list(barrier.iterdir())) < 2:
+        if time.monotonic() >= deadline:
+            raise SystemExit('capture contention barrier timed out')
+        time.sleep(0.01)
+os.execv({real_mkdir!r}, [{real_mkdir!r}, *sys.argv[1:]])
+""")
+        mkdir.write_text(f'#!/bin/sh\nexec {shlex.quote(sys.executable)} {shlex.quote(str(helper))} "$@"\n')
+        mkdir.chmod(0o755)
         with ThreadPoolExecutor(max_workers=2) as pool:
             results = list(pool.map(lambda _: self.run_cli('capture', '--name', 'fixture', '--manual'), range(2)))
         self.assertEqual(sorted(r.returncode for r in results), [0, 4], [(r.stdout, r.stderr) for r in results])
+        self.assertEqual([p.name for p in (self.ws / '.casefile').iterdir()], ['2026-01-01-000000-fixture'])
 
     def test_force_replaces_symlink_without_writing_target(self):
         self.fixed_date()

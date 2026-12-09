@@ -648,19 +648,24 @@ func create_case_dir(repo_root, cfg, case_name, force) {
 	if !checked["ok"] {
 		return checked
 	}
-	mk_case := {"ok": true}
 	if !force || !path_exists(case_path) {
-		mkdir_args := ["mkdir", "-m", "700", utility_path(case_path)]
+		# Prepare a private sibling, then atomically claim the public case name.
+		staged := path_join(output_root, ".casefile-" + uuid_v4())
+		mkdir_args := ["mkdir", "-m", "700", utility_path(staged)]
 		if regex_match(case_path, "^[A-Za-z]:") {
-			# Windows uses inherited ACLs, not POSIX chmod modes. Keep plain
-			# mkdir (without -p) so an existing destination still fails.
-			mkdir_args = ["mkdir", utility_path(case_path)]
+			# Windows uses inherited ACLs rather than POSIX chmod modes.
+			mkdir_args = ["mkdir", utility_path(staged)]
 		}
 		created := safe_spawn(mkdir_args)
-		mk_case = {"ok": proc_exitcode(created) == 0, "error": "case directory already exists or cannot be created: " + case_path + ": " + safe_to_string(proc_stderr(created))}
-	}
-	if !mk_case["ok"] {
-		return mk_case
+		if !proc_success(created) || proc_exitcode(created) != 0 {
+			return {"ok": false, "error": "case directory already exists or cannot be created: " + case_path + ": " + safe_to_string(proc_stderr(created))}
+		}
+		try {
+			publish_directory_noreplace(staged, case_path)
+		} except err {
+			try { os_rmdir(staged) } except cleanup_error {}
+			return {"ok": false, "error": "case directory already exists or cannot be created: " + case_path + ": " + safe_to_string(err)}
+		}
 	}
 
 	return {
