@@ -725,12 +725,7 @@ func parse_capture_options(subargs, cfg) {
 	flag_args := subargs
 	if separator_index >= 0 {
 		flag_args = slice(subargs, 0, separator_index)
-		cmd_args := slice(subargs, separator_index + 1, len(subargs))
-		for value in cmd_args {
-			raw_argv := options["raw_argv"]
-			raw_argv = push(raw_argv, value)
-			options["raw_argv"] = raw_argv
-		}
+		options["raw_argv"] = slice(subargs, separator_index + 1, len(subargs))
 		if len(options["raw_argv"]) > 0 {
 			options["mode"] = "command"
 		}
