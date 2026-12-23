@@ -1,6 +1,6 @@
 [package]
 name = "casefile"
-version = "1.0.2"
+version = "1.0.3"
 description = "Turn command results, existing logs, and manual notes into local debugging bundles."
 license = "MIT"
 authors = ["Kujolang <contact@kujolang.ai>"]

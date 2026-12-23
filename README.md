@@ -1,6 +1,6 @@
 # CaseFile
 
-[![Version](https://img.shields.io/badge/version-1.0.2-black)](https://github.com/kujolang/casefile)
+[![Version](https://img.shields.io/badge/version-1.0.3-black)](https://github.com/kujolang/casefile)
 [![License](https://img.shields.io/badge/license-MIT-lightgrey)](LICENSE)
 [![built with Kujo](https://img.shields.io/badge/built%20with-Kujo-white.svg)](https://github.com/kujolang/kujo)
 

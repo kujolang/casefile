@@ -1,6 +1,10 @@
 # Changelog
 
-## [Unreleased]
+## [1.0.3] - 2026-12-22
+
+- Verify native capture and CLI behavior with Kujo 1.11.0.
+- Claim capture directories atomically, preflight imports and render captured commands and notes as inert evidence.
+- Read inventory manifests on demand and skip unnecessary Git probes during doctor checks.
 
 - Add the source `kennel.toml` with package metadata, CLI export, and Kujo 1.8.1 minimum runtime.
 - Use the default Kujo VM in command examples and CLI verification; `--interpreter` remains optional.
