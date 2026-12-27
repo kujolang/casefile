@@ -1,0 +1,38 @@
+1
+00:00:00,150 --> 00:00:04,500
+Hand off a failing command without
+asking anyone to run it again.
+
+2
+00:00:04,700 --> 00:00:08,400
+CaseFile saves the evidence
+in one local folder.
+
+3
+00:00:08,650 --> 00:00:12,800
+Our invoice check expected forty-two.
+It got forty-one.
+
+4
+00:00:13,000 --> 00:00:16,700
+One capture gave us twelve files.
+Start with three.
+
+5
+00:00:17,000 --> 00:00:20,450
+The log shows exactly
+where the totals differ.
+
+6
+00:00:20,700 --> 00:00:24,100
+The manifest records the
+command and its exit code.
+
+7
+00:00:24,350 --> 00:00:28,650
+Open the handoff for a checklist
+of what to investigate next.
+
+8
+00:00:29,100 --> 00:00:31,900
+CaseFile. Built with Kujo.

@@ -1,0 +1,15 @@
+Hand off a failing command without asking anyone to run it again.
+
+CaseFile saves the evidence in one local folder.
+
+Our invoice check expected forty-two. It got forty-one.
+
+One capture gave us twelve files. Start with three.
+
+The log shows exactly where the totals differ.
+
+The manifest records the command and its exit code.
+
+Open the handoff for a checklist of what to investigate next.
+
+CaseFile. Built with Kujo.

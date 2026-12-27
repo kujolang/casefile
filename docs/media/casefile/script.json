@@ -1,0 +1,53 @@
+{
+  "model_id": "eleven_v4",
+  "voice_id": "eXpIbVcVbLo8ZJQDlDnl",
+  "settings": {
+    "stability": 0.5
+  },
+  "bed_db": 0,
+  "duck_db": 7,
+  "attack_ms": 180,
+  "release_ms": 350,
+  "cues": [
+    {
+      "start": 0.15,
+      "end": 4.5,
+      "text": "Hand off a failing command without asking anyone to run it again."
+    },
+    {
+      "start": 4.7,
+      "end": 8.4,
+      "text": "CaseFile saves the evidence in one local folder."
+    },
+    {
+      "start": 8.65,
+      "end": 12.8,
+      "text": "Our invoice check expected forty-two. It got forty-one."
+    },
+    {
+      "start": 13,
+      "end": 16.7,
+      "text": "One capture gave us twelve files. Start with three."
+    },
+    {
+      "start": 17,
+      "end": 20.45,
+      "text": "The log shows exactly where the totals differ."
+    },
+    {
+      "start": 20.7,
+      "end": 24.1,
+      "text": "The manifest records the command and its exit code."
+    },
+    {
+      "start": 24.35,
+      "end": 28.65,
+      "text": "Open the handoff for a checklist of what to investigate next."
+    },
+    {
+      "start": 29.1,
+      "end": 31.9,
+      "text": "CaseFile. Built with Kujo."
+    }
+  ]
+}
