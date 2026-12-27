@@ -103,7 +103,14 @@ function open(t) {
 }
 function compare(t) {
   text("INVOICE  /  DEMO", 108, 117, 38);
-  text("capture --name invoice --mirror-exit-code -- " + proof.command, 1804, 117, 26, ink, "right");
+  text(
+    "capture --name invoice --mirror-exit-code -- " + proof.command,
+    1804,
+    117,
+    26,
+    ink,
+    "right",
+  );
   box(110, 153, 1695, 4);
   for (let i = 0; i < 2; i++) {
     const p = ease((t - i * 1.88) / 0.68);
@@ -168,18 +175,20 @@ function inspect(t, idx) {
 const cache = new Map();
 // Screen the camera render at 2px per dot to match the site print.
 async function screenFrame(f) {
-  const tile=createCanvas(480,480), ctx=tile.getContext('2d')
-  ctx.drawImage(await loadImage("frames/"+f+".png"),0,0)
-  const pixels=ctx.getImageData(0,0,480,480)
-  const order=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5]
-  for(let y=0;y<480;y++)for(let x=0;x<480;x++){
-    const i=4*(480*y+x)
-    const level=clamp((pixels.data[i]-28)/142)
-    const dot=level*16>order[(y%4)*4+x%4]+0.5?255:0
-    pixels.data[i]=pixels.data[i+1]=pixels.data[i+2]=dot
-  }
-  ctx.putImageData(pixels,0,0)
-  return tile
+  const tile = createCanvas(480, 480),
+    ctx = tile.getContext("2d");
+  ctx.drawImage(await loadImage("frames/" + f + ".png"), 0, 0);
+  const pixels = ctx.getImageData(0, 0, 480, 480);
+  const order = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+  for (let y = 0; y < 480; y++)
+    for (let x = 0; x < 480; x++) {
+      const i = 4 * (480 * y + x);
+      const level = clamp((pixels.data[i] - 28) / 142);
+      const dot = level * 16 > order[(y % 4) * 4 + (x % 4)] + 0.5 ? 255 : 0;
+      pixels.data[i] = pixels.data[i + 1] = pixels.data[i + 2] = dot;
+    }
+  ctx.putImageData(pixels, 0, 0);
+  return tile;
 }
 async function bind(t) {
   const f = Math.min(47, Math.max(0, Math.floor(t * 16)));
